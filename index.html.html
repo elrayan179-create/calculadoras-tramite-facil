@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculadoras y herramientas gratuitas de Trámite Fácil para estimar costes y preparar trámites en España.">
+  <meta name="theme-color" content="#123b35">
+  <title>Calculadoras Trámite Fácil | Herramientas gratuitas</title>
+  <style>
+    :root{--ink:#17324d;--muted:#62758a;--green:#102f4d;--green2:#087f83;--mint:#eaf3fb;--line:#dce6ef;--paper:#f5f8fc;--white:#fff;--gold:#69c9c4;--shadow:0 12px 35px rgba(16,47,77,.07)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{background:#ffffff;color:var(--ink);border-bottom:1px solid #e1eaf2}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;background:#fff}
+    .brand{font-weight:800;letter-spacing:-.4px;text-decoration:none;font-size:19px}
+    .brand span{color:#087f83}
+    .back{font-size:14px;text-decoration:none;color:#526a80}
+    .hero{padding:58px 0 66px;background:linear-gradient(115deg,#eef5fd 0%,#ffffff 78%)}
+    .eyebrow{color:#087f83;text-transform:none;letter-spacing:0;font-size:15px;font-weight:750}
+    h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-1.8px;max-width:760px;margin:14px 0}
+    .hero p{color:#5d7186;max-width:650px;font-size:18px;margin:0}
+    main{padding:42px 0 70px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+    h2{font-size:26px;letter-spacing:-.7px;margin:0}
+    .section-head p{margin:5px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:220px}
+    .icon{width:44px;height:44px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+    .card h3{margin:0 0 7px;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card .meta{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .tag{font-size:12px;color:#087f83;background:var(--mint);padding:5px 9px;border-radius:99px;font-weight:700}
+    button,.btn{border:0;border-radius:11px;background:#087f83;color:white;padding:11px 15px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}
+    button:hover,.btn:hover{background:#102f4d}
+    button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .calculator{margin-top:42px;background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);scroll-margin-top:20px}
+    .calc-title{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px}
+    .calc-title .icon{flex:none;margin:0}
+    .calc-title h2{font-size:24px}
+    .calc-title p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+    input,select{width:100%;border:1px solid #d2deea;border-radius:10px;padding:12px 13px;background:white;color:var(--ink);font:inherit}
+    .hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+    .result{margin-top:24px;padding:22px;background:#edf5fc;border:1px solid #d8e7f2;border-radius:15px;display:none}
+    .result.show{display:block}
+    .result-top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    .result-label{font-size:13px;color:#49635b;font-weight:700}
+    .total{font-size:clamp(30px,5vw,40px);font-weight:850;letter-spacing:-1.3px;color:#102f4d}
+    .breakdown{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+    .breakdown td{padding:9px 0;border-top:1px solid #d3e4dc}
+    .breakdown td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+    .notice{font-size:13px;color:#52635d;margin-top:15px}
+    .warning{background:#f1f7fc;border:1px solid #d8e7f2;color:#435c73;padding:13px 15px;border-radius:12px;font-size:13px;margin-top:18px}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+    .how div{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .how strong{display:block;margin-bottom:4px}
+    .how span{font-size:13px;color:var(--muted)}
+    footer{background:#102f4d;color:#e2edf6;padding:28px 0;font-size:13px}
+    footer a{color:white}
+    .footer-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .hidden{display:none!important}
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.wrap{width:min(100% - 26px,1120px)}.top{padding:16px 0}.hero{padding:43px 0 50px}.grid,.form-grid,.how{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:6px}.card{min-height:190px}.calculator{margin-top:28px}.back{font-size:12px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="top" aria-label="Navegación principal">
+      <a class="brand" href="https://tramitefacil.me/">TRÁMITE<span>FÁCIL</span></a>
+      <a class="back" href="https://tramitefacil.me/">← Volver a Trámite Fácil</a>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">Herramientas gratuitas</div>
+      <h1>Calcula tus trámites sin complicaciones.</h1>
+      <p>Calculadoras y simuladores orientativos para ayudarte a entender costes, importes y requisitos antes de realizar un trámite.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="tools-title">
+    <div class="section-head">
+      <div><h2 id="tools-title">Todas las herramientas</h2><p>Elige la calculadora que necesitas.</p></div>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="icon" aria-hidden="true">🚗</div>
+        <h3>Cambio de titularidad de vehículo</h3>
+        <p>Estima el ITP de Murcia y la tasa de la DGT al comprar un vehículo usado.</p>
+        <div class="meta"><span class="tag">Disponible · Murcia</span><button type="button" onclick="showCalculator()">Calcular</button></div>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🧾</div>
+        <h3>Declaración de la Renta</h3>
+        <p>Herramienta para estimar el resultado de la declaración según los datos fiscales.</p>
+        <div class="meta"><span class="tag">En preparación</span><span aria-hidden="true">—</span></div>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🧓</div>
+        <h3>Edad de jubilación</h3>
+        <p>Consulta una estimación de la edad ordinaria según la normativa aplicable.</p>
+        <div class="meta"><span class="tag">En preparación</span><span aria-hidden="true">—</span></div>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">🏠</div>
+        <h3>Bono Alquiler Joven</h3>
+        <p>Comprueba importes orientativos y condiciones generales de la ayuda.</p>
+        <div class="meta"><span class="tag">En preparación</span><span aria-hidden="true">—</span></div>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">📊</div>
+        <h3>Modelo 130</h3>
+        <p>Simulador orientativo del pago fraccionado para actividades económicas.</p>
+        <div class="meta"><span class="tag">En preparación</span><span aria-hidden="true">—</span></div>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true">📋</div>
+        <h3>Comprobador de documentos</h3>
+        <p>Identifica qué documentación conviene preparar para determinados trámites.</p>
+        <div class="meta"><span class="tag">En preparación</span><span aria-hidden="true">—</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="calculator" id="vehicle-calculator" aria-labelledby="vehicle-title">
+    <div class="calc-title">
+      <div class="icon" aria-hidden="true">🚗</div>
+      <div><h2 id="vehicle-title">Calculadora de cambio de titularidad en Murcia</h2><p>Estimación del ITP y de la tasa ordinaria de la DGT.</p></div>
+    </div>
+    <div class="form-grid">
+      <div>
+        <label for="vehicleType">Tipo de vehículo</label>
+        <select id="vehicleType">
+          <option value="car">Turismo u otro vehículo ordinario</option>
+          <option value="moped">Ciclomotor</option>
+        </select>
+        <p class="hint">La tasa de la DGT depende del tipo de vehículo.</p>
+      </div>
+      <div>
+        <label for="age">Antigüedad del vehículo</label>
+        <select id="age">
+          <option value="under">Hasta 12 años</option>
+          <option value="over">Más de 12 años</option>
+        </select>
+        <p class="hint">Para vehículos de más de 12 años se aplican cuotas fijas según cilindrada en los supuestos previstos en Murcia.</p>
+      </div>
+      <div id="base-field">
+        <label for="taxBase">Base imponible fiscal (€)</label>
+        <input id="taxBase" type="number" min="0" step="0.01" placeholder="Ej. 8000">
+        <p class="hint">Introduce el valor fiscal aplicable, que puede no coincidir con el precio pactado.</p>
+      </div>
+      <div id="cc-field" class="hidden">
+        <label for="cc">Cilindrada (cc)</label>
+        <input id="cc" type="number" min="1" step="1" placeholder="Ej. 1.400">
+        <p class="hint">Necesaria para calcular la cuota fija de vehículos de más de 12 años.</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <button type="button" onclick="calculate()">Calcular coste estimado</button>
+      <button type="button" style="background:#eaf2f8;color:#173b59" onclick="resetCalc()">Borrar datos</button>
+    </div>
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-top">
+        <div><div class="result-label">Impuestos y tasas estimados</div><div class="total" id="total">—</div></div>
+        <div><div class="result-label">ITP estimado</div><strong id="itp">—</strong></div>
+      </div>
+      <table class="breakdown" aria-label="Desglose del cálculo">
+        <tbody>
+          <tr><td>Impuesto de Transmisiones Patrimoniales (ITP)</td><td id="itp-row">—</td></tr>
+          <tr><td>Tasa de cambio de titularidad DGT</td><td id="dgt-row">—</td></tr>
+          <tr><td><strong>Total estimado</strong></td><td id="total-row">—</td></tr>
+        </tbody>
+      </table>
+      <p class="notice" id="itp-note"></p>
+    </div>
+    <div class="warning"><strong>Importante:</strong> resultado orientativo para una compraventa ordinaria entre particulares en la Región de Murcia. No contempla operaciones especiales, beneficios fiscales, vehículos históricos ni otros supuestos particulares. El valor fiscal puede ser distinto del precio de compraventa. Comprueba los importes y requisitos vigentes en la Agencia Tributaria de la Región de Murcia y en la DGT antes de pagar.</div>
+    <div class="how">
+      <div><strong>1. Comprueba el vehículo</strong><span>Solicita un informe de la DGT antes de cerrar la compra.</span></div>
+      <div><strong>2. Liquida el impuesto</strong><span>Consulta el procedimiento oficial del modelo 620 en Murcia.</span></div>
+      <div><strong>3. Haz el cambio en la DGT</strong><span>Presenta la documentación y paga la tasa correspondiente.</span></div>
+    </div>
+  </section>
+
+  <p class="notice" style="margin-top:24px">Información revisada: diciembre de 2026. Las calculadoras no sustituyen la comprobación de los requisitos ni los simuladores oficiales.</p>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>© 2026 Trámite Fácil · Herramientas gratuitas e informativas.</div>
+    <div><a href="https://tramitefacil.me/">Web principal</a> · <a href="https://tramitefacil.me/politica-de-privacidad/">Privacidad</a> · <a href="https://tramitefacil.me/aviso-legal/">Aviso legal</a></div>
+  </div>
+</footer>
+
+<script>
+  const euro = new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+  const age = document.getElementById('age');
+  const vehicleType = document.getElementById('vehicleType');
+  const baseField = document.getElementById('base-field');
+  const ccField = document.getElementById('cc-field');
+
+  function updateFields(){
+    const older = age.value === 'over';
+    baseField.classList.toggle('hidden', older);
+    ccField.classList.toggle('hidden', !older);
+    document.getElementById('result').classList.remove('show');
+  }
+  age.addEventListener('change',updateFields);
+  vehicleType.addEventListener('change',()=>document.getElementById('result').classList.remove('show'));
+
+  function showCalculator(){
+    document.getElementById('vehicle-calculator').scrollIntoView({behavior:'smooth'});
+    document.getElementById('taxBase').focus({preventScroll:true});
+  }
+  function calculate(){
+    const older = age.value === 'over';
+    const moped = vehicleType.value === 'moped';
+    const dgt = moped ? 27.85 : 55.70;
+    let tax = 0;
+    let note = '';
+
+    if(older){
+      const cc = Number(document.getElementById('cc').value);
+      if(!Number.isFinite(cc) || cc <= 0){alert('Introduce una cilindrada válida.');return;}
+      if(cc <= 1000){tax=0;note='En Murcia, para los vehículos de más de 12 años y hasta 1.000 cc, la cuota es 0 € y no existe obligación de presentar autoliquidación en el supuesto previsto legalmente.';}
+      else if(cc <= 1500){tax=30;note='Cuota fija orientativa aplicable a vehículos de más de 12 años con cilindrada superior a 1.000 cc y hasta 1.500 cc.';}
+      else if(cc <= 2000){tax=50;note='Cuota fija orientativa aplicable a vehículos de más de 12 años con cilindrada superior a 1.500 cc y hasta 2.000 cc.';}
+      else {tax=75;note='Cuota fija orientativa aplicable a vehículos de más de 12 años con cilindrada superior a 2.000 cc.';}
+    } else {
+      const base = Number(document.getElementById('taxBase').value);
+      if(!Number.isFinite(base) || base <= 0){alert('Introduce una base imponible fiscal válida.');return;}
+      tax = base * 0.04;
+      note='Se ha aplicado el tipo general del 4 % sobre la base imponible introducida. Comprueba que esa base sea la que corresponde según las reglas fiscales de valoración.';
+    }
+
+    const total = tax + dgt;
+    document.getElementById('total').textContent=euro.format(total);
+    document.getElementById('itp').textContent=euro.format(tax);
+    document.getElementById('itp-row').textContent=euro.format(tax);
+    document.getElementById('dgt-row').textContent=euro.format(dgt);
+    document.getElementById('total-row').textContent=euro.format(total);
+    document.getElementById('itp-note').textContent=note+' No incluye gestoría, contrato, informe del vehículo ni otros posibles gastos.';
+    document.getElementById('result').classList.add('show');
+  }
+  function resetCalc(){
+    document.getElementById('taxBase').value='';
+    document.getElementById('cc').value='';
+    age.value='under';
+    vehicleType.value='car';
+    updateFields();
+  }
+  updateFields();
+</script>
+</body>
+</html>
